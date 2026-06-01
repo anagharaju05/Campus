@@ -132,7 +132,6 @@ class DatabaseManager:
             logger.info("Creating async database engine...")
             # Configure engine based on environment (Lambda vs non-Lambda)
             engine_kwargs = {
-                "echo": settings.debug,
             }
 
             # Check if we're in a Lambda environment
@@ -140,23 +139,34 @@ class DatabaseManager:
                 os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
                 or os.environ.get("IS_LAMBDA", "").lower() in ("true", "1", "yes")
             )
+            is_sqlite = database_url.startswith("sqlite")
+            is_sqlite = database_url.startswith("sqlite")
 
-            if is_lambda:
-                # Lambda: Use NullPool to avoid connection state conflicts
-                # NullPool creates a fresh connection for each request, avoiding "cannot switch to state" errors
-                engine_kwargs["poolclass"] = NullPool
-                # NullPool doesn't support pool_timeout, pool_size, max_overflow, pool_recycle, or pool_pre_ping
-                # These parameters are only valid for QueuePool
-                logger.info("Using NullPool for Lambda environment to avoid connection state conflicts")
+            if is_sqlite:
+            # SQLite (async) → NO pooling at all
+                engine_kwargs = {
+                 "poolclass": NullPool,
+                }
+                logger.info("Using SQLite (NullPool, no pooling)")
+
             else:
-                # Non-Lambda: Use QueuePool with connection pooling
-                engine_kwargs["pool_pre_ping"] = True  # Verify connections before using them
-                engine_kwargs["pool_size"] = 10  # Connection pool size
-                engine_kwargs["max_overflow"] = 20  # Maximum overflow connections
-                engine_kwargs["pool_recycle"] = 3600  # Connection recycle time (1 hour)
-                engine_kwargs["pool_timeout"] = 30  # Connection acquisition timeout (30 seconds)
-                logger.info("Using QueuePool with connection pooling for non-Lambda environment")
-
+             # Postgres / MySQL
+                if is_lambda:
+                    # Lambda-safe: no connection reuse
+                    engine_kwargs = {
+                    "poolclass": NullPool,
+                    }
+                    logger.info("Using Lambda-safe NullPool (Postgres/MySQL)")
+                else:
+                    # Normal server environment
+                    engine_kwargs = {
+                    "pool_pre_ping": True,
+                    "pool_size": 10,
+                    "max_overflow": 20,
+                    "pool_recycle": 3600,
+                    "pool_timeout": 30,
+                    }
+            logger.info("Using QueuePool (Postgres/MySQL)")
             self.engine = create_async_engine(database_url, **engine_kwargs)
             logger.info("Database engine created successfully")
 

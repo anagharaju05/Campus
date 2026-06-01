@@ -1,0 +1,40 @@
+2026-06-02 00:06:01,779 - main - INFO - === Logging system initialized ===
+2026-06-02 00:06:01,779 - main - INFO - Log file: logs/app_20260602_000601.log
+2026-06-02 00:06:01,779 - main - INFO - Log level: INFO
+2026-06-02 00:06:01,779 - main - INFO - Timestamp: 20260602_000601
+2026-06-02 00:06:02,626 - main - INFO - Included router: routers.aihub.router
+2026-06-02 00:06:02,637 - main - INFO - Included router: routers.auth.router
+2026-06-02 00:06:02,680 - main - INFO - Included router: routers.claims.router
+2026-06-02 00:06:02,680 - main - INFO - Included router: routers.health.router
+2026-06-02 00:06:02,726 - main - INFO - Included router: routers.hub.router
+2026-06-02 00:06:02,754 - main - INFO - Included router: routers.items.router
+2026-06-02 00:06:02,804 - main - INFO - Included router: routers.notifications.router
+2026-06-02 00:06:02,889 - main - INFO - Included router: routers.profiles.router
+2026-06-02 00:06:02,913 - main - INFO - Included router: routers.settings.router
+2026-06-02 00:06:02,947 - main - INFO - Included router: routers.storage.router
+2026-06-02 00:06:02,955 - main - INFO - Included router: routers.user.router
+2026-06-02 00:06:02,957 - main - INFO - === Application startup initiated ===
+2026-06-02 00:06:02,957 - services.database - DEBUG - [DB_OP] Starting database initialization
+2026-06-02 00:06:02,957 - services.database - INFO - 🔧 Starting database initialization...
+2026-06-02 00:06:02,957 - core.database - INFO - Starting database initialization...
+2026-06-02 00:06:02,957 - core.database - WARNING - DATABASE_URL not set; using local SQLite database at C:\Project\campus\backend\data.db
+2026-06-02 00:06:02,957 - core.database - INFO - Normalizing database URL for async compatibility...
+2026-06-02 00:06:02,960 - core.database - DEBUG - Database exists:C:/Project/campus/backend/data.db
+2026-06-02 00:06:02,960 - core.database - INFO - Creating async database engine...
+2026-06-02 00:06:02,960 - core.database - INFO - Using QueuePool with connection pooling for non-Lambda environment
+2026-06-02 00:06:02,987 - core.database - ERROR - Failed to initialize database: Invalid argument(s) 'pool_size','max_overflow','pool_timeout' sent to create_engine(), using configuration SQLiteDialect_aiosqlite/NullPool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
+Traceback (most recent call last):
+  File "C:\Project\campus\backend\core\database.py", line 159, in init_db
+    self.engine = create_async_engine(database_url, **engine_kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anagh\anaconda3\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 120, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in create_engine
+  File "C:\Users\anagh\anaconda3\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anagh\anaconda3\Lib\site-packages\sqlalchemy\engine\create.py", line 697, in create_engine
+    raise TypeError(
+TypeError: Invalid argument(s) 'pool_size','max_overflow','pool_timeout' sent to create_engine(), using configuration SQLiteDialect_aiosqlite/NullPool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
+2026-06-02 00:06:02,990 - services.database - ERROR - Failed to initialize database: Invalid argument(s) 'pool_size','max_overflow','pool_timeout' sent to create_engine(), using configuration SQLiteDialect_aiosqlite/NullPool/Engine.  Please check that the keyword arguments are appropriate for this combination of components.
