@@ -25,7 +25,16 @@ class Settings(BaseSettings):
     admin_user_email: str = ""
 
     # JWT configuration
+    jwt_secret_key: str = "change-me"
+    jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
+
+    # OIDC / Authentication configuration
+    oidc_issuer_url: str = ""
+    oidc_client_id: str = ""
+    oidc_client_secret: str = ""
+    oidc_scope: str = "openid email profile"
+    frontend_url: str = "http://localhost:5173"
 
     # AWS Lambda Configuration
     is_lambda: bool = False

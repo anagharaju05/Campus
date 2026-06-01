@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { toast } from "sonner";
 import { MapPin, Clock, AlertTriangle, ArrowLeft, Send, Check, XIcon, Loader2, Edit, Trash2 } from "lucide-react";
 import client from "@/lib/api";
+import { authApi } from "@/lib/auth";
 import { ItemData } from "@/lib/constants";
 
 interface Claim {
@@ -33,10 +34,10 @@ export default function ItemDetail() {
   const [isOwner, setIsOwner] = useState(false);
 
   useEffect(() => {
-    client.auth
-      .me()
-      .then((res) => {
-        if (res?.data) setUser(res.data);
+    authApi
+      .getCurrentUser()
+      .then((data) => {
+        if (data) setUser(data);
       })
       .catch(() => {});
     fetchItem();
@@ -81,7 +82,7 @@ export default function ItemDetail() {
 
   const handleClaim = async () => {
     if (!user) {
-      client.auth.toLogin();
+      authApi.login();
       return;
     }
     setClaiming(true);
@@ -177,7 +178,7 @@ export default function ItemDetail() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Images */}
           <div>
-            {images.length > 0 ? (
+            {images.length > 0 && (
               <div className="space-y-3">
                 <div className="aspect-square rounded-lg overflow-hidden border bg-muted">
                   <img src={images[0]} alt={item.title} className="w-full h-full object-cover" />
@@ -191,10 +192,6 @@ export default function ItemDetail() {
                     ))}
                   </div>
                 )}
-              </div>
-            ) : (
-              <div className="aspect-square rounded-lg border bg-muted flex items-center justify-center">
-                <span className="text-muted-foreground">No Image Available</span>
               </div>
             )}
           </div>

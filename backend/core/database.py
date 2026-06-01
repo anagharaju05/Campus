@@ -118,8 +118,12 @@ class DatabaseManager:
         )
 
         if not database_url:
-            logger.error("No database URL provided. DATABASE_URL environment variable must be set.")
-            raise ValueError("DATABASE_URL environment variable is required")
+            default_db_path = Path(__file__).resolve().parent.parent / "data.db"
+            database_url = f"sqlite+aiosqlite:///{default_db_path.as_posix()}"
+            logger.warning(
+                "DATABASE_URL not set; using local SQLite database at %s",
+                default_db_path,
+            )
 
         try:
             logger.info("Normalizing database URL for async compatibility...")

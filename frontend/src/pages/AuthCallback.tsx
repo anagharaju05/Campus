@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
-import client from '../lib/api';
+import { authApi } from '../lib/auth';
 
 export default function AuthCallback() {
   useEffect(() => {
-    client.auth.login();
+    try {
+      authApi.handleCallback();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Authentication failed';
+      window.location.replace(`/auth/error?msg=${encodeURIComponent(message)}`);
+    }
   }, []);
 
   return (

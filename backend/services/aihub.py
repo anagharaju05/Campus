@@ -12,7 +12,11 @@ import logging
 from pathlib import Path
 from typing import AsyncGenerator, Optional
 
-import fitz
+try:
+    import fitz
+except ImportError:  # pragma: no cover
+    fitz = None
+
 from core.config import settings
 import httpx
 from openai import AsyncOpenAI
@@ -518,6 +522,12 @@ User instruction:
         page_start: int = 1,
         page_end: Optional[int] = None,
     ) -> tuple[str, int, int, int]:
+        if fitz is None:
+            raise InvalidPdfInputError(
+                "PDF support is unavailable because PyMuPDF is not installed. "
+                "Install it with `pip install PyMuPDF` to enable PDF analysis."
+            )
+
         try:
             source_doc = fitz.open(stream=pdf_bytes, filetype="pdf")
         except Exception as exc:

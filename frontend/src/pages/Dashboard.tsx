@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Loader2, FileText, CheckCircle, Clock, AlertCircle, Plus } from "lucide-react";
 import client from "@/lib/api";
+import { authApi } from "@/lib/auth";
 import { ItemData } from "@/lib/constants";
 
 interface DashboardStats {
@@ -16,7 +17,6 @@ interface DashboardStats {
 }
 
 export default function Dashboard() {
-  const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -24,11 +24,11 @@ export default function Dashboard() {
   const [loadingItems, setLoadingItems] = useState(true);
 
   useEffect(() => {
-    client.auth
-      .me()
-      .then((res) => {
-        if (res?.data) {
-          setUser(res.data);
+    authApi
+      .getCurrentUser()
+      .then((data) => {
+        if (data) {
+          setUser(data);
           fetchDashboard();
           fetchMyItems();
         }
@@ -81,9 +81,9 @@ export default function Dashboard() {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-          <p className="text-muted-foreground">Please sign in to view your dashboard.</p>
-          <Button onClick={() => client.auth.toLogin()} className="bg-indigo-600 hover:bg-indigo-700 text-white">
-            Sign In
+          <p className="text-muted-foreground">Dashboard access requires authentication.</p>
+          <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Link to="/post">Post Item</Link>
           </Button>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Bell, CheckCheck } from "lucide-react";
 import client from "@/lib/api";
+import { authApi } from "@/lib/auth";
 import { toast } from "sonner";
 
 interface Notification {
@@ -23,11 +25,11 @@ export default function Notifications() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    client.auth
-      .me()
-      .then((res) => {
-        if (res?.data) {
-          setUser(res.data);
+    authApi
+      .getCurrentUser()
+      .then((data) => {
+        if (data) {
+          setUser(data);
           fetchNotifications();
         }
       })
@@ -95,9 +97,9 @@ export default function Notifications() {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-          <p className="text-muted-foreground">Please sign in to view notifications.</p>
-          <Button onClick={() => client.auth.toLogin()} className="bg-indigo-600 hover:bg-indigo-700 text-white">
-            Sign In
+          <p className="text-muted-foreground">Notifications require authentication.</p>
+          <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Link to="/post">Post Item</Link>
           </Button>
         </div>
       </div>

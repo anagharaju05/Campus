@@ -110,7 +110,7 @@ export default function Index() {
             </div>
             <div className="bg-white/20 rounded-lg px-4 py-2">
               <span className="font-bold text-lg">{stats.total_claimed}</span>
-              <p className="text-indigo-100">Reunited</p>
+              <p className="text-indigo-100">Reunited Items</p>
             </div>
           </div>
         </div>
@@ -201,15 +201,13 @@ export default function Index() {
                       </div>
                     )}
                     <CardContent className="p-4">
-                      <div className="h-40 bg-muted rounded-md mb-3 flex items-center justify-center overflow-hidden">
-                        {getImageUrl(item) ? (
+                      <div className="h-40 bg-muted rounded-md mb-3 overflow-hidden">
+                        {getImageUrl(item) && (
                           <img
                             src={getImageUrl(item)!}
                             alt={item.title}
                             className="w-full h-full object-cover rounded-md"
                           />
-                        ) : (
-                          <span className="text-muted-foreground text-sm">No Image</span>
                         )}
                       </div>
                       <div className="flex items-center gap-2 mb-2">

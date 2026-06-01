@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Bell, Plus, LayoutDashboard, Moon, Sun, LogOut, User } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import client from "@/lib/api";
+import { authApi } from "@/lib/auth";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -20,11 +21,11 @@ export default function Header() {
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
-    client.auth
-      .me()
-      .then((res) => {
-        if (res?.data) {
-          setUser(res.data);
+    authApi
+      .getCurrentUser()
+      .then((data) => {
+        if (data) {
+          setUser(data);
           fetchUnreadCount();
         }
       })
@@ -45,12 +46,8 @@ export default function Header() {
     }
   };
 
-  const handleLogin = () => {
-    client.auth.toLogin();
-  };
-
   const handleLogout = () => {
-    client.auth.logout();
+    authApi.logout();
     setUser(null);
     navigate("/");
   };
@@ -74,6 +71,13 @@ export default function Header() {
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
 
+          <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Link to="/post">
+              <Plus className="h-4 w-4 mr-1" />
+              <span className="hidden sm:inline">Post Item</span>
+            </Link>
+          </Button>
+
           {!authLoading && user && (
             <>
               <Button variant="ghost" size="icon" asChild className="relative">
@@ -91,12 +95,6 @@ export default function Header() {
                   <LayoutDashboard className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
-                <Link to="/post">
-                  <Plus className="h-4 w-4 mr-1" />
-                  <span className="hidden sm:inline">Post Item</span>
-                </Link>
-              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon">
@@ -111,12 +109,6 @@ export default function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          )}
-
-          {!authLoading && !user && (
-            <Button onClick={handleLogin} className="bg-indigo-600 hover:bg-indigo-700 text-white">
-              Sign In
-            </Button>
           )}
         </div>
       </div>

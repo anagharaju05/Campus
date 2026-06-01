@@ -62,6 +62,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       setError(null);
       await authApi.login();
+      // After interactive login completes, refresh current user info
+      await checkAuthStatus();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
     }

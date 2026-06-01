@@ -121,7 +121,7 @@ async def delete_object(request: ObjectRequest, _current_user: UserResponse = De
 
 
 @router.post("/upload-url", response_model=FileUpDownResponse)
-async def upload_file(request: FileUpDownRequest, _current_user: UserResponse = Depends(get_current_user)):
+async def upload_file(request: FileUpDownRequest):
     """
     Get a presigned URL for uploading a file to StorageService.
 
@@ -144,7 +144,7 @@ async def upload_file(request: FileUpDownRequest, _current_user: UserResponse = 
 
 
 @router.post("/download-url", response_model=FileUpDownResponse)
-async def download_file(request: FileUpDownRequest, _current_user: UserResponse = Depends(get_current_user)):
+async def download_file(request: FileUpDownRequest):
     """
     Get a presigned URL for downloading a file to StorageService.
     """

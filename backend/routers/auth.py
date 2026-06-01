@@ -69,6 +69,15 @@ def get_dynamic_backend_url(request: Request) -> str:
     return dynamic_url
 
 
+def get_frontend_url() -> str:
+    try:
+        frontend_url = settings.frontend_url.rstrip("/")
+    except AttributeError:
+        frontend_url = os.environ.get("VITE_FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+    return frontend_url
+
+
 def derive_name_from_email(email: str) -> str:
     return email.split("@", 1)[0] if email else ""
 
@@ -110,9 +119,10 @@ async def callback(
     backend_url = get_dynamic_backend_url(request)
 
     def redirect_with_error(message: str) -> RedirectResponse:
+        frontend_url = get_frontend_url()
         fragment = urlencode({"msg": message})
         return RedirectResponse(
-            url=f"{backend_url}/auth/error?{fragment}",
+            url=f"{frontend_url}/auth/error?{fragment}",
             status_code=status.HTTP_302_FOUND,
         )
 
@@ -204,7 +214,8 @@ async def callback(
             }
         )
 
-        redirect_url = f"{backend_url}/auth/callback?{fragment}"
+        frontend_url = get_frontend_url()
+        redirect_url = f"{frontend_url}/auth/callback?{fragment}"
         logger.info("[callback] OIDC callback successful, redirecting to %s", redirect_url)
         redirect_response = RedirectResponse(
             url=redirect_url,

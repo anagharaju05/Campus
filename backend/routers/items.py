@@ -200,15 +200,14 @@ async def get_items(
 @router.post("", response_model=ItemsResponse, status_code=201)
 async def create_items(
     data: ItemsData,
-    current_user: UserResponse = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Create a new items"""
+    """Create a new items (public)"""
     logger.debug(f"Creating new items with data: {data}")
     
     service = ItemsService(db)
     try:
-        result = await service.create(data.model_dump(), user_id=str(current_user.id))
+        result = await service.create(data.model_dump(), user_id="anonymous")
         if not result:
             raise HTTPException(status_code=400, detail="Failed to create items")
         
