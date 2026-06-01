@@ -1,0 +1,39 @@
+2026-06-01 17:53:26,028 - main - INFO - === Logging system initialized ===
+2026-06-01 17:53:26,029 - main - INFO - Log file: logs/app_20260601_175326.log
+2026-06-01 17:53:26,030 - main - INFO - Log level: INFO
+2026-06-01 17:53:26,030 - main - INFO - Timestamp: 20260601_175326
+2026-06-01 17:53:26,090 - main - WARNING - Failed to import module 'routers.aihub': No module named 'fitz'
+2026-06-01 17:53:26,106 - main - INFO - Included router: routers.auth.router
+2026-06-01 17:53:26,162 - main - INFO - Included router: routers.claims.router
+2026-06-01 17:53:26,164 - main - INFO - Included router: routers.health.router
+2026-06-01 17:53:26,218 - main - INFO - Included router: routers.hub.router
+2026-06-01 17:53:26,271 - main - INFO - Included router: routers.items.router
+2026-06-01 17:53:26,343 - main - INFO - Included router: routers.notifications.router
+2026-06-01 17:53:26,479 - main - INFO - Included router: routers.profiles.router
+2026-06-01 17:53:26,507 - main - INFO - Included router: routers.settings.router
+2026-06-01 17:53:26,560 - main - INFO - Included router: routers.storage.router
+2026-06-01 17:53:26,569 - main - INFO - Included router: routers.user.router
+2026-06-01 17:53:26,573 - main - INFO - === Application startup initiated ===
+2026-06-01 17:53:26,573 - services.database - DEBUG - [DB_OP] Starting database initialization
+2026-06-01 17:53:26,573 - services.database - INFO - 🔧 Starting database initialization...
+2026-06-01 17:53:26,573 - core.database - INFO - Starting database initialization...
+2026-06-01 17:53:26,574 - core.database - INFO - Normalizing database URL for async compatibility...
+2026-06-01 17:53:26,596 - core.database - ERROR - Database not found:./backend/dev.db
+2026-06-01 17:53:26,596 - core.database - WARNING - Adjusted database URL driver for async compatibility
+2026-06-01 17:53:26,596 - core.database - INFO - Creating async database engine...
+2026-06-01 17:53:26,597 - core.database - INFO - Using QueuePool with connection pooling for non-Lambda environment
+2026-06-01 17:53:26,698 - core.database - INFO - Database engine created successfully
+2026-06-01 17:53:26,699 - core.database - INFO - Creating async session maker...
+2026-06-01 17:53:26,699 - core.database - INFO - Async session maker created successfully
+2026-06-01 17:53:26,699 - core.database - INFO - Database connection initialized successfully
+2026-06-01 17:53:26,699 - services.database - INFO - 🔧 Database connection initialized, now creating tables if tables not exist...
+2026-06-01 17:53:26,700 - core.database - DEBUG - [DB_OP] Starting create_tables
+2026-06-01 17:53:26,700 - core.database - INFO - 🔧 Starting table creation...
+2026-06-01 17:53:26,713 - aiosqlite - DEBUG - executing <function connect.<locals>.connector at 0x00000252F299B2E0>
+2026-06-01 17:53:26,719 - aiosqlite - DEBUG - returning exception unable to open database file
+2026-06-01 17:53:26,730 - core.database - ERROR - Failed to create tables: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-01 17:53:26,730 - aiosqlite - DEBUG - executing <function Connection.stop.<locals>.close_and_stop at 0x00000252F299B4C0>
+2026-06-01 17:53:26,731 - services.database - ERROR - Failed to initialize database: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-01 17:53:26,732 - aiosqlite - DEBUG - operation <function Connection.stop.<locals>.close_and_stop at 0x00000252F299B4C0> completed

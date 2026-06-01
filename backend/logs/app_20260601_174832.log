@@ -1,0 +1,21 @@
+2026-06-01 17:48:32,270 - main - INFO - === Logging system initialized ===
+2026-06-01 17:48:32,270 - main - INFO - Log file: logs/app_20260601_174832.log
+2026-06-01 17:48:32,270 - main - INFO - Log level: INFO
+2026-06-01 17:48:32,271 - main - INFO - Timestamp: 20260601_174832
+2026-06-01 17:48:32,314 - main - WARNING - Failed to import module 'routers.aihub': No module named 'fitz'
+2026-06-01 17:48:32,333 - main - INFO - Included router: routers.auth.router
+2026-06-01 17:48:32,397 - main - INFO - Included router: routers.claims.router
+2026-06-01 17:48:32,399 - main - INFO - Included router: routers.health.router
+2026-06-01 17:48:32,486 - main - INFO - Included router: routers.hub.router
+2026-06-01 17:48:32,547 - main - INFO - Included router: routers.items.router
+2026-06-01 17:48:32,602 - main - INFO - Included router: routers.notifications.router
+2026-06-01 17:48:32,669 - main - INFO - Included router: routers.profiles.router
+2026-06-01 17:48:32,708 - main - INFO - Included router: routers.settings.router
+2026-06-01 17:48:32,758 - main - INFO - Included router: routers.storage.router
+2026-06-01 17:48:32,765 - main - INFO - Included router: routers.user.router
+2026-06-01 17:48:32,768 - main - INFO - === Application startup initiated ===
+2026-06-01 17:48:32,768 - services.database - DEBUG - [DB_OP] Starting database initialization
+2026-06-01 17:48:32,768 - services.database - INFO - 🔧 Starting database initialization...
+2026-06-01 17:48:32,769 - core.database - INFO - Starting database initialization...
+2026-06-01 17:48:32,769 - core.database - ERROR - No database URL provided. DATABASE_URL environment variable must be set.
+2026-06-01 17:48:32,769 - services.database - ERROR - Failed to initialize database: DATABASE_URL environment variable is required

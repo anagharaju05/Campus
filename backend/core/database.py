@@ -112,13 +112,18 @@ class DatabaseManager:
                 logger.info("Database already initialized")
                 return
 
-        if not settings.database_url:
+        # Allow explicit environment variable fallback when Settings doesn't expose the attribute
+        database_url = settings.database_url if getattr(settings, "database_url", None) else os.environ.get(
+            "DATABASE_URL"
+        )
+
+        if not database_url:
             logger.error("No database URL provided. DATABASE_URL environment variable must be set.")
             raise ValueError("DATABASE_URL environment variable is required")
 
         try:
             logger.info("Normalizing database URL for async compatibility...")
-            database_url = self._normalize_async_database_url(settings.database_url)
+            database_url = self._normalize_async_database_url(database_url)
 
             logger.info("Creating async database engine...")
             # Configure engine based on environment (Lambda vs non-Lambda)

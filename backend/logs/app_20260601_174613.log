@@ -1,0 +1,20 @@
+2026-06-01 17:46:13,896 - main - INFO - === Logging system initialized ===
+2026-06-01 17:46:13,898 - main - INFO - Log file: logs/app_20260601_174613.log
+2026-06-01 17:46:13,899 - main - INFO - Log level: INFO
+2026-06-01 17:46:13,900 - main - INFO - Timestamp: 20260601_174613
+2026-06-01 17:46:14,040 - main - WARNING - Failed to import module 'routers.aihub': No module named 'fitz'
+2026-06-01 17:46:14,067 - main - INFO - Included router: routers.auth.router
+2026-06-01 17:46:14,169 - main - INFO - Included router: routers.claims.router
+2026-06-01 17:46:14,173 - main - INFO - Included router: routers.health.router
+2026-06-01 17:46:14,277 - main - INFO - Included router: routers.hub.router
+2026-06-01 17:46:14,355 - main - INFO - Included router: routers.items.router
+2026-06-01 17:46:14,418 - main - INFO - Included router: routers.notifications.router
+2026-06-01 17:46:14,523 - main - INFO - Included router: routers.profiles.router
+2026-06-01 17:46:14,573 - main - INFO - Included router: routers.settings.router
+2026-06-01 17:46:14,655 - main - INFO - Included router: routers.storage.router
+2026-06-01 17:46:14,681 - main - INFO - Included router: routers.user.router
+2026-06-01 17:46:14,694 - main - INFO - === Application startup initiated ===
+2026-06-01 17:46:14,694 - services.database - DEBUG - [DB_OP] Starting database initialization
+2026-06-01 17:46:14,695 - services.database - INFO - 🔧 Starting database initialization...
+2026-06-01 17:46:14,696 - core.database - INFO - Starting database initialization...
+2026-06-01 17:46:14,696 - services.database - ERROR - Failed to initialize database: 'Settings' object has no attribute 'database_url'

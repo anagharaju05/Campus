@@ -1,0 +1,23 @@
+2026-06-01 17:58:41,831 - main - INFO - === Logging system initialized ===
+2026-06-01 17:58:41,833 - main - INFO - Log file: logs/app_20260601_175841.log
+2026-06-01 17:58:41,833 - main - INFO - Log level: INFO
+2026-06-01 17:58:41,833 - main - INFO - Timestamp: 20260601_175841
+2026-06-01 17:58:41,874 - main - WARNING - Failed to import module 'routers.aihub': No module named 'fitz'
+2026-06-01 17:58:41,890 - main - INFO - Included router: routers.auth.router
+2026-06-01 17:58:41,956 - main - INFO - Included router: routers.claims.router
+2026-06-01 17:58:41,958 - main - INFO - Included router: routers.health.router
+2026-06-01 17:58:42,022 - main - INFO - Included router: routers.hub.router
+2026-06-01 17:58:42,091 - main - INFO - Included router: routers.items.router
+2026-06-01 17:58:42,158 - main - INFO - Included router: routers.notifications.router
+2026-06-01 17:58:42,224 - main - INFO - Included router: routers.profiles.router
+2026-06-01 17:58:42,252 - main - INFO - Included router: routers.settings.router
+2026-06-01 17:58:42,301 - main - INFO - Included router: routers.storage.router
+2026-06-01 17:58:42,311 - main - INFO - Included router: routers.user.router
+2026-06-01 17:58:42,315 - main - INFO - === Application startup initiated ===
+2026-06-01 17:58:42,315 - services.database - INFO - Ignore creating tables
+2026-06-01 17:58:42,315 - services.mock_data - INFO - Ignore initialize data
+2026-06-01 17:58:42,316 - services.auth - INFO - Ignore initialize admin
+2026-06-01 17:58:42,316 - main - INFO - === Application startup completed successfully ===
+2026-06-01 18:08:16,855 - services.database - DEBUG - [DB_OP] Starting database close
+2026-06-01 18:08:16,855 - services.database - INFO - Database connections closed
+2026-06-01 18:08:16,880 - services.database - DEBUG - [DB_OP] Database close completed in 0.0019s

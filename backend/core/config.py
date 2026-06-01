@@ -17,6 +17,16 @@ class Settings(BaseSettings):
     host: str = "0.0.0.0"
     port: int = 8000
 
+    # Database
+    database_url: str | None = None
+
+    # Admin user defaults used during initialization
+    admin_user_id: str = ""
+    admin_user_email: str = ""
+
+    # JWT configuration
+    jwt_expire_minutes: int = 60
+
     # AWS Lambda Configuration
     is_lambda: bool = False
     lambda_function_name: str = "fastapi-backend"
